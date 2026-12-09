@@ -282,3 +282,63 @@ p.lis-task-head {
 .answer-review-row.with-override {
   grid-template-columns: 2.5rem 1fr 1fr 5.625rem 3.75rem;
 }
+
+/* Measured Cambridge Listening layout; scoped to this paper. */
+body.listening { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; font-size: 1rem; line-height: 1.25; }
+.listening .header, .listening .footer { flex: none; }
+.listening .lis-stage { flex: 1 1 0; min-height: 0; overflow-y: scroll; scrollbar-gutter: stable; position: relative; }
+.listening .footer { position: static; }
+.listening .part.active { flex: 1 1 0; min-width: max-content; }
+.listening .part { padding-left: 0; padding-right: 0; }
+.listening .nav-arrows { bottom: 144px; }
+.listening .nav-arrows button:disabled { opacity: .25; cursor: default; filter: none; }
+.listening .content { max-width: none; padding: 1.6rem 16px 128px; }
+.listening .lis-container { max-width: 1250px; padding-right: 96px; }
+.listening .part-view[data-view="4"] .lis-container { max-width: none; }
+.content p.lis-intro { font-size: 1rem; line-height: 1.25; margin: 0 0 1.65rem; }
+.lis-question { margin-bottom: 1.5rem; padding-right: 0; }
+.lis-qhead { gap: 0; font-size: 1rem; line-height: 1.25rem; margin-bottom: 8.8px; }
+.lis-qnum { box-sizing: content-box; min-width: 1.3rem; height: 1rem; padding: 4px 2px 3px; margin-right: 4px; border: 2px solid transparent; border-radius: 3px; line-height: 1rem; }
+.lis-qhead > span:last-child { padding-top: 4px; }
+.lis-question.current .lis-qnum { border: 2px solid var(--blue); color: var(--text); }
+.lis-question.is-flagged .lis-qnum { border-color: var(--orange); }
+.lis-options { margin: 0; border: 0; background: transparent; }
+.lis-option { display: block; position: relative; margin-bottom: 1px; border: 0; padding: 12.8px 8px 12.8px 32px; font-size: 1rem; line-height: normal; }
+.lis-option input[type=radio] { position: absolute; left: 13px; top: calc(50% - 6.5px); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+.lis-title { font-size: 1.5rem; letter-spacing: normal; line-height: normal; margin: 0; }
+.content p.lis-sentence { margin: 1rem 0; font-size: 1rem; line-height: 2rem; }
+.lis-gap-wrap { display: inline; margin: 0; vertical-align: baseline; }
+.lis-input { width: min(292px, 100%); height: 1.4rem; margin: .05rem 4px -.1rem; padding: 0 .5rem; line-height: normal; }
+.lis-input::placeholder { color: var(--text); opacity: 1; text-align: center; font-weight: bold; }
+.lis-question.current .lis-input { border-width: 1px; }
+.lis-question.is-flagged .lis-input { border-color: var(--orange); }
+.lis-input:focus { box-shadow: 0 0 0 1px var(--blue); }
+.lis-question.is-flagged .lis-input:focus { box-shadow: 0 0 0 1px var(--orange); }
+.lis-task { margin-bottom: 52px; }
+.content p.lis-task-head { font-size: 1rem; line-height: 1.25; margin: 0 0 26px; }
+.lis-task-body { display: grid; --token-width: min(30vw, calc((100% - 159px) / 2)); grid-template-columns: minmax(0, calc(var(--token-width) + 122px)) minmax(0, var(--token-width)); gap: 37px; }
+.lis-speaker-row { gap: 20px; margin: 0; padding: 10px 0 10px 10px; min-height: 2.6rem; padding-right: 16px; }
+.lis-speaker-label { width: 73px; white-space: nowrap; }
+.lis-slot { min-height: 1.25rem; border: 1px dashed var(--dash-border); border-radius: 5px; padding: 0 2px; font-size: 1rem; line-height: normal; }
+.lis-slot.filled { border: 1px solid var(--choice-border); cursor: move; }
+.lis-question.current .lis-slot { border-color: var(--blue); }
+.lis-question.is-flagged .lis-slot { border-color: var(--orange); }
+.lis-slot-remove { background: var(--surface); }
+.lis-slot.filled .lis-slot-remove { visibility: hidden; }
+.lis-slot.filled:hover > span { padding-right: 20px; }
+.lis-slot.filled:hover .lis-slot-remove, .lis-slot.filled:focus-within .lis-slot-remove { visibility: visible; }
+.lis-optlist { padding-top: 5px; }
+.lis-opt-box { border-color: var(--choice-border); border-radius: 4px; padding: 2px; margin-bottom: 10px; font-size: 1rem; line-height: normal; min-height: 1.54rem; cursor: move; overflow-wrap: anywhere; }
+.lis-opt-box.used { visibility: hidden; pointer-events: none; }
+.lis-optlist.drag-over { background: var(--hover); border-radius: 5px; }
+.lis-flag { top: -5px; right: -60px; width: 28px; height: 27px; }
+.lis-flag svg path { stroke: var(--flag-off); }
+.lis-flag.active svg path { stroke: var(--orange); }
+.lis-speaker-row .lis-flag { right: -60px; }
+@media (max-width: 700px) {
+  .listening .lis-container { padding-right: 36px; }
+  .lis-flag, .lis-speaker-row .lis-flag { right: -34px; }
+  .lis-task-body { grid-template-columns: 1fr; gap: 16px; }
+  .lis-speaker-row { position: relative; padding-right: 0; }
+  .listening .nav-arrows { bottom: 70px; right: 16px; }
+}

@@ -39,6 +39,7 @@
   const overrides = {};   // manual marks for text answers (Part 2)
   let currentPart = 1;
   let currentQ = null;
+  let testScroll = 0;
 
   const footer = document.getElementById('footer');
 
@@ -91,12 +92,16 @@
   function makeFlagButton(q) {
     const flag = document.createElement('button');
     flag.className = 'lis-flag';
+    flag.type = 'button';
     flag.title = 'Flag for review';
+    flag.setAttribute('aria-label', `Flag question ${q}`);
+    flag.setAttribute('aria-pressed', 'false');
     flag.innerHTML = FLAG_SVG;
     flag.addEventListener('click', (e) => {
       e.stopPropagation();
       if (flagged.has(q)) { flagged.delete(q); flag.classList.remove('active'); }
       else { flagged.add(q); flag.classList.add('active'); }
+      flag.setAttribute('aria-pressed', String(flagged.has(q)));
       const holder = flag.closest('.lis-question');
       if (holder) holder.classList.toggle('is-flagged', flagged.has(q));
       refreshFooter();
@@ -145,23 +150,25 @@
     const optsDiv = document.createElement('div');
     optsDiv.className = 'lis-options';
     options.forEach((label, idx) => {
-      const opt = document.createElement('div');
+      const opt = document.createElement('label');
       opt.className = 'lis-option';
       opt.dataset.idx = idx;
-      const radio = document.createElement('span');
-      radio.className = 'lis-radio';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = `lis-q${q}`;
+      radio.value = idx;
       opt.appendChild(radio);
       const txt = document.createElement('span');
       txt.innerHTML = formatInline(label);
       opt.appendChild(txt);
-      opt.addEventListener('click', (e) => {
-        e.stopPropagation();
+      radio.addEventListener('change', () => {
         answers[q] = idx;
         optsDiv.querySelectorAll('.lis-option').forEach(o => o.classList.remove('selected'));
         opt.classList.add('selected');
         setCurrent(q);
         refreshFooter();
       });
+      radio.addEventListener('focus', () => setCurrent(q));
       optsDiv.appendChild(opt);
     });
     qDiv.appendChild(optsDiv);
@@ -258,10 +265,9 @@
         input.dataset.q = q;
         input.autocomplete = 'off';
         input.spellcheck = false;
-
-        const num = document.createElement('span');
-        num.className = 'lis-gap-num';
-        num.textContent = q;
+        input.maxLength = 500;
+        input.placeholder = q;
+        input.setAttribute('aria-label', `Answer ${q}`);
 
         input.addEventListener('focus', () => setCurrent(q));
         input.addEventListener('click', (e) => e.stopPropagation());
@@ -272,7 +278,6 @@
         });
 
         wrap.appendChild(input);
-        wrap.appendChild(num);
         p.appendChild(wrap);
       });
 
@@ -318,6 +323,8 @@
     const q = parseInt(slot.dataset.q, 10);
     const letter = answers[q];
     slot.innerHTML = '';
+    slot.draggable = Boolean(letter);
+    slot.setAttribute('aria-label', `Question ${q}: ${letter ? plainText(taskOf(q).options[letter]) : 'empty'}`);
 
     const txt = document.createElement('span');
     if (letter) {
@@ -331,6 +338,7 @@
     slot.appendChild(txt);
 
     const rm = document.createElement('button');
+    rm.type = 'button';
     rm.className = 'lis-slot-remove';
     rm.textContent = '✕';
     rm.title = 'Clear';
@@ -342,12 +350,13 @@
       setCurrent(q);
       refreshFooter();
     });
-    slot.appendChild(rm);
+    if (letter) slot.appendChild(rm);
   }
 
   function assign(q, letter, taskIdx) {
     // Within a task each option can only be used once, so free it elsewhere first.
     const task = ((CONTENT.parts['4'] || {}).tasks || [])[taskIdx];
+    if (!task || !Object.hasOwn(task.options, letter)) return;
     if (task) {
       Object.keys(task.questions).map(Number).forEach(other => {
         if (other !== q && answers[other] === letter) delete answers[other];
@@ -408,6 +417,18 @@
         slot.className = 'lis-slot';
         slot.dataset.q = q;
         slot.dataset.task = ti;
+        slot.tabIndex = 0;
+        slot.setAttribute('role', 'group');
+        slot.addEventListener('focus', () => setCurrent(q));
+        slot.addEventListener('dragstart', e => {
+          if (!answers[q]) { e.preventDefault(); return; }
+          e.dataTransfer.setData('text/plain', `${answers[q]}:${ti}:${q}`);
+        });
+        slot.addEventListener('keydown', e => {
+          if (e.key === 'Delete' || e.key === 'Backspace') {
+            e.preventDefault(); slot.querySelector('.lis-slot-remove')?.click();
+          }
+        });
         slot.addEventListener('click', (e) => { e.stopPropagation(); setCurrent(q); });
         slot.addEventListener('dragover', (e) => {
           e.preventDefault();
@@ -431,11 +452,26 @@
 
       const right = document.createElement('div');
       right.className = 'lis-optlist';
+      right.addEventListener('dragover', e => { e.preventDefault(); right.classList.add('drag-over'); });
+      right.addEventListener('dragleave', e => { if (!right.contains(e.relatedTarget)) right.classList.remove('drag-over'); });
+      right.addEventListener('drop', e => {
+        e.preventDefault(); right.classList.remove('drag-over');
+        const [letter, from, source] = e.dataTransfer.getData('text/plain').split(':');
+        if (Number(from) !== ti || !source || answers[Number(source)] !== letter || !Object.hasOwn(task.questions, source)) return;
+        delete answers[Number(source)];
+        document.querySelectorAll(`#p4Container .lis-slot[data-task="${ti}"]`).forEach(paintSlot);
+        updateUsedOptions(ti); refreshFooter();
+      });
 
       Object.keys(task.options).sort().forEach(letter => {
         const box = document.createElement('div');
         box.className = 'lis-opt-box';
         box.draggable = true;
+        box.tabIndex = 0;
+        box.setAttribute('role', 'button');
+        box.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); box.click(); }
+        });
         box.dataset.letter = letter;
         box.dataset.task = ti;
         box.innerHTML = formatInline(task.options[letter]);
@@ -476,10 +512,14 @@
       qDiv.classList.toggle('current', q === currentQ);
       qDiv.classList.toggle('is-flagged', flagged.has(q));
       const flag = qDiv.querySelector('.lis-flag');
-      if (flag) flag.classList.toggle('active', flagged.has(q));
+      if (flag) {
+        flag.classList.toggle('active', flagged.has(q));
+        flag.setAttribute('aria-pressed', String(flagged.has(q)));
+      }
       const ans = answers[q];
       qDiv.querySelectorAll('.lis-option').forEach(opt => {
-        opt.classList.toggle('selected', parseInt(opt.dataset.idx, 10) === ans);
+        const selected = parseInt(opt.dataset.idx, 10) === ans;
+        opt.classList.toggle('selected', selected);
       });
     });
   }
@@ -498,12 +538,14 @@
     }
 
     refreshFooter();
+    document.getElementById('prevBtn').disabled = q === 1;
+    document.getElementById('nextBtn').disabled = q === 30;
 
     const el = document.querySelector(`.part-view.active .lis-question[data-q="${q}"]`);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (el) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
     const input = document.querySelector(`.part-view.active .lis-input[data-q="${q}"]`);
-    if (input && document.activeElement !== input) input.focus();
+    if (input && document.activeElement !== input) input.focus({ preventScroll: true });
   }
 
   // --------------------------------------------------------
@@ -603,6 +645,7 @@
   function switchPart(p) {
     currentPart = p;
     currentQ = null;
+    document.querySelector('.lis-stage').scrollTop = 0;
     document.querySelectorAll('.part-view').forEach(v => {
       v.classList.toggle('active', v.dataset.view == p);
     });
@@ -693,6 +736,7 @@
   }
 
   function showFinalResults() {
+    testScroll = document.querySelector('.lis-stage').scrollTop;
     document.querySelector('.instructions').classList.add('hidden-during-results');
     document.querySelector('.content-wrap').classList.add('hidden-during-results');
     document.querySelector('.nav-arrows').classList.add('hidden-during-results');
@@ -700,6 +744,7 @@
     document.getElementById('finalResults').classList.add('active');
     renderScoreCards();
     renderAnswerReview();
+    document.querySelector('.lis-stage').scrollTop = 0;
   }
 
   function renderScoreCards() {
@@ -838,6 +883,7 @@
     document.querySelector('.content-wrap').classList.remove('hidden-during-results');
     document.querySelector('.nav-arrows').classList.remove('hidden-during-results');
     document.querySelector('.footer').classList.remove('hidden-during-results');
+    document.querySelector('.lis-stage').scrollTop = testScroll;
     if (window.ExamUI) window.ExamUI.fitFooter(footer);
   });
 
