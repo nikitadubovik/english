@@ -1,0 +1,194 @@
+{
+  "title": "Advanced Trainer — Test 1",
+  "paper": "Listening",
+  "parts": {
+    "1": {
+      "instr": "You will hear three different extracts. For questions 1–6, choose the answer (A, B or C) which fits best according to what you hear. There are two questions for each extract.",
+      "extracts": [
+        {
+          "intro": "You hear two students discussing a lecture.",
+          "questions": {
+            "1": {
+              "stem": "What surprised the woman about the lecture?",
+              "options": [
+                "the topic of the lecture",
+                "the lecturer’s approach to his subject",
+                "the other students’ reactions"
+              ]
+            },
+            "2": {
+              "stem": "What do the speakers agree?",
+              "options": [
+                "They would like to do some follow-up work.",
+                "They should have prepared better for the lecture.",
+                "The handouts they received will be very useful."
+              ]
+            }
+          }
+        },
+        {
+          "intro": "You hear two business people discussing a meeting they attended.",
+          "questions": {
+            "3": {
+              "stem": "Why did they go to the meeting?",
+              "options": [
+                "to gain some information",
+                "to influence a decision",
+                "to offer some advice"
+              ]
+            },
+            "4": {
+              "stem": "How does the man feel about the meeting?",
+              "options": [
+                "satisfied with his contribution",
+                "pleased with its outcome",
+                "doubtful about its value"
+              ]
+            }
+          }
+        },
+        {
+          "intro": "You hear a scientist being interviewed about her career.",
+          "questions": {
+            "5": {
+              "stem": "What is the woman’s attitude to her career?",
+              "options": [
+                "She regrets not achieving more than she has.",
+                "It has been the most important aspect of her life.",
+                "It turned out unexpectedly well for her."
+              ]
+            },
+            "6": {
+              "stem": "What does the woman say is the most important quality she looks for in young scientists hoping to work in her lab?",
+              "options": [
+                "curiosity about the world around them",
+                "ability to deal with setbacks in a positive way",
+                "appreciation of the need for accuracy"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "2": {
+      "instr": "For questions 7–14, complete the sentences with a word or short phrase.",
+      "title": "ANITA KUMAR",
+      "lines": [
+        "Anita plays the [[7]] in an orchestra.",
+        "Anita studied [[8]] at university.",
+        "Anita had a job as a [[9]] when she joined her first orchestra.",
+        "Anita’s orchestra has just returned from a tour in [[10]].",
+        "Anita is particularly proud of the person who is the [[11]] in her orchestra.",
+        "What Anita enjoys most about playing in an orchestra is [[12]].",
+        "Her orchestra has recently appeared in a film called [[13]].",
+        "Anita says that the word [[14]] sums up her work best."
+      ]
+    },
+    "3": {
+      "instr": "You will hear part of a radio interview with a travel writer called Marina Vardy. For questions 15–20, choose the answer (A, B, C or D) which fits best according to what you hear.",
+      "questions": {
+        "15": {
+          "stem": "What made Marina start travelling?",
+          "options": [
+            "a sudden desire to overcome her fear of the sea",
+            "a difficult problem in the life she had at the time",
+            "an unexpected opportunity to escape a boring routine",
+            "a friend’s wish for a travelling companion"
+          ]
+        },
+        "16": {
+          "stem": "What is Marina’s main reason for being happy about her decision to go on that first journey?",
+          "options": [
+            "It led to a successful career as an author.",
+            "It gave her a more positive outlook on life.",
+            "It offered her some exciting adventures.",
+            "It taught her to cope with difficulties."
+          ]
+        },
+        "17": {
+          "stem": "How did Marina first get into writing?",
+          "options": [
+            "She wanted to describe the different exotic places she visited.",
+            "She found it satisfying to write her private feelings in a teenage diary.",
+            "She enjoyed the reaction of others to something she wrote as a young girl.",
+            "She was keen to be like her father, who was an enthusiastic writer."
+          ]
+        },
+        "18": {
+          "stem": "What does Marina say is her greatest challenge?",
+          "options": [
+            "feeling uncertain about the quality of her work",
+            "coping with some lack of support from her family",
+            "having to face danger for the sake of a story",
+            "finding things to write about that will interest her readers"
+          ]
+        },
+        "19": {
+          "stem": "Marina says that aspiring travel writers must ensure that they",
+          "options": [
+            "work hard to make their writing style as good as they can.",
+            "try to make their readers experience strong emotions.",
+            "offer much more than an account of their own adventures.",
+            "keep their own grandmother in mind as they write."
+          ]
+        },
+        "20": {
+          "stem": "What does Marina say she finds particularly rewarding about being a travel writer?",
+          "options": [
+            "It has developed her powers of observation.",
+            "It offers her the chance to take revenge on unkind people.",
+            "It provides her with an adventurous lifestyle.",
+            "It gives her a satisfying psychological detachment."
+          ]
+        }
+      }
+    },
+    "4": {
+      "instr": "You will hear five short extracts in which people are talking about their jobs. For questions 21–25, choose from the list (A–H) what made each speaker choose their career. For questions 26–30, choose from the list (A–H) the difficulty each speaker has had to overcome. While you listen, you must complete both tasks.",
+      "tasks": [
+        {
+          "label": "Task 1",
+          "instr": "choose from the list (A–H) what made each speaker choose their career.",
+          "options": {
+            "A": "a wish to help others",
+            "B": "the influence of a family member",
+            "C": "a chance encounter",
+            "D": "a teacher’s advice",
+            "E": "an inspirational book",
+            "F": "a desire to travel",
+            "G": "a gift for a specific academic skill",
+            "H": "an unusual skill"
+          },
+          "questions": {
+            "21": "Speaker 1",
+            "22": "Speaker 2",
+            "23": "Speaker 3",
+            "24": "Speaker 4",
+            "25": "Speaker 5"
+          }
+        },
+        {
+          "label": "Task 2",
+          "instr": "choose from the list (A–H) the difficulty each speaker has had to overcome.",
+          "options": {
+            "A": "having to meet tight deadlines",
+            "B": "mastering some complex technology",
+            "C": "living far from work",
+            "D": "fierce competition",
+            "E": "combining work and study",
+            "F": "rapid turnover of staff",
+            "G": "obtaining finance",
+            "H": "a difficult working relationship"
+          },
+          "questions": {
+            "26": "Speaker 1",
+            "27": "Speaker 2",
+            "28": "Speaker 3",
+            "29": "Speaker 4",
+            "30": "Speaker 5"
+          }
+        }
+      ]
+    }
+  }
+}
