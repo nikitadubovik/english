@@ -1,0 +1,320 @@
+{
+  "title": "Advanced Trainer — Test 1",
+  "paper": "Reading and Use of English",
+  "parts": {
+    "1": {
+      "title": "Three theories about sleep",
+      "text": "People spend about one-third of their lives asleep. It seems certain, therefore, that sleep has a vital function. However, what that function might be is still in [[1]]. Scientists are far from being in agreement about [[2]] why so much of our precious time is given over to sleep.\n\nThere seem to be three main theories. The most popular states that the functions and [[3]] of sleep are primarily physiological. It claims that we sleep in order to [[4]] the health of our body. In other words, biological processes work hard as we sleep to repair any damage done during the day and to restore ourselves to [[5]] efficiency. However, a second theory places more emphasis on the learning benefits of sleep. This theory holds that sleep allows us to process the information that we [[6]] during the day, and asserts that, without sleep, learning would not take place. A third popular theory is [[7]] on ideas about energy, saying that we need [[8]] of sleep in order to, in a sense, recharge our batteries and so have an adequate supply of energy for the coming day.",
+      "options": {
+        "1": [
+          "discussion",
+          "dispute",
+          "argument",
+          "debate"
+        ],
+        "2": [
+          "correctly",
+          "absolutely",
+          "actually",
+          "precisely"
+        ],
+        "3": [
+          "purposes",
+          "targets",
+          "intentions",
+          "points"
+        ],
+        "4": [
+          "take",
+          "maintain",
+          "stay",
+          "keep"
+        ],
+        "5": [
+          "strong",
+          "utter",
+          "full",
+          "entire"
+        ],
+        "6": [
+          "achieve",
+          "complete",
+          "reach",
+          "acquire"
+        ],
+        "7": [
+          "rooted",
+          "supported",
+          "based",
+          "developed"
+        ],
+        "8": [
+          "periods",
+          "eras",
+          "moments",
+          "episodes"
+        ]
+      }
+    },
+    "2": {
+      "title": "Hedgehogs",
+      "text": "A hedgehog is a small mammal characterised by the sharp spines which cover its body. [[9]] hedgehogs are found in many different parts of the world, none is native to either America or Australia.\n\nAll species of hedgehog share the ability [[10]] roll into a tight ball when attacked, [[11]] that their spines point outwards. The effectiveness of this as a defence mechanism, depends, of course, [[12]] the number of spines the hedgehog has. Some desert hedgehogs have evolved to carry [[13]] weight, and consequently, they have fewer spines and are thus more likely to attempt to run into their attacker, using their ball rolling ability [[14]] a last resort.\n\nHedgehogs are primarily nocturnal and sleep for much of the day, either under cover of bushes [[15]] in a hole in the ground. Despite the [[16]] that all hedgehogs can hibernate, not all choose to do so; in suitable conditions, some will stay awake all year round."
+    },
+    "3": {
+      "title": "Exploring the world by sea",
+      "text": "People have been carrying out exploration by sea for thousands of years. Our distant ancestors set out on [[17]] voyages on primitive rafts and ships with no guarantee of ever seeing land again. [[18]] though it may seem, there is evidence to suggest that sailors from Polynesia began to undertake long and [[19]] journeys, as far back as 1200 BC. They may even have travelled as far as South America. [[20]] of fossilised chicken bones found in Chile suggests that Polynesian sailors had made their way to South America long before the [[21]] of the Spanish.\n\nWhile Polynesians were exploring the Pacific, Vikings were sailing the Atlantic. Viking explorers reached North America but did not establish a permanent [[22]] there. They returned home with tales of a land where grapes grew in profusion and fish were [[23]] too. It is impossible not to feel great respect for the [[24]] of these intrepid early explorers.",
+      "keywords": {
+        "17": "PERIL",
+        "18": "BELIEVE",
+        "19": "RISK",
+        "20": "ANALYSE",
+        "21": "ARRIVE",
+        "22": "SETTLE",
+        "23": "PLENTY",
+        "24": "BRAVE"
+      }
+    },
+    "4": {
+      "questions": {
+        "25": {
+          "first": "Could you watch my suitcases while I go and buy my ticket?",
+          "keyword": "EYE",
+          "before": "Would you mind",
+          "after": "my suitcases while I go and buy my ticket?"
+        },
+        "26": {
+          "first": "The rainfall in the west of the country usually exceeds that in the east.",
+          "keyword": "HIGHER",
+          "before": "The rainfall in the west of the country tends",
+          "after": "is in the east."
+        },
+        "27": {
+          "first": "It’s hard to be sure, but I think unemployment rates are beginning to fall.",
+          "keyword": "TELL",
+          "before": "As",
+          "after": ", unemployment rates are beginning to fall."
+        },
+        "28": {
+          "first": "It would be wonderful to sit down and relax for a few minutes.",
+          "keyword": "FEET",
+          "before": "I wish that I",
+          "after": "for a few minutes."
+        },
+        "29": {
+          "first": "We were very grateful that Kate thought of suggesting we ask Max for help.",
+          "keyword": "CAME",
+          "before": "We were very grateful that Kate",
+          "after": "asking Max for help."
+        },
+        "30": {
+          "first": "Don’t forget to take gloves, as it may well be cold in the mountains.",
+          "keyword": "CASE",
+          "before": "You should",
+          "after": "cold in the mountains."
+        }
+      }
+    },
+    "5": {
+      "instr": "Read the article below about Esperanto. For each question, choose the correct answer.",
+      "title": "Breaking down the language barrier?",
+      "paragraphs": [
+        "A look at Esperanto",
+        "We are supposed to live in a ‘globalised’ world, or so we are increasingly taught in school. Many of us share elements of a globalised culture, at least, perhaps watching Japanese movies, listening to K-pop, or eating Indian food. Why is it, then, that so many of us tussle with the basics of global communication in this age of instant messaging, email and video conferencing? English may certainly be the (self-appointed) lingua franca of the globalised world, with millions of students struggling daily to learn its phrasal verbs and idioms. But English is the mother tongue of only a relatively small percentage of the global population, so wouldn’t it be easier if we all spoke a simpler language? Perhaps what is needed is an international language.",
+        "What is interesting is that, over a hundred years ago, a Dr Ludwig Zamenhof published a book about a new language that he had developed, with the intention of providing an appropriate international means of communication. He called this language ‘Esperanto’, and it is said that hundreds of thousands of people have learned to speak it, with about one thousand today even using it as their first language. It is claimed to be easy to master and, more significantly, as an artificial language, it is appreciated as being devoid of any of the ideological or political connotations that accompany languages of former colonial powers, such as English. It is said to be learnt much faster than English, with a one-symbol-one-sound writing system (making spelling easier) and a grammar with a limited number of rules. Vocabulary even borrows a number of words that are already shared internationally, such as telefono (telephone) and matematiko (mathematics). In short, Esperanto may well be the answer that second-language learners have been seeking.",
+        "The problem is that it is likely that, before reading this article, you might never have heard of Esperanto, and you would almost certainly not be alone on that point. The main criticism of Esperanto is that, despite its lofty ideals, the language never really caught on among the global population in the way its creator intended. Whether there was a vested interest in preventing the language from spreading is hard to say. The key factor is that the language does, in fact, look rather similar to Romance languages such as French, Spanish or Italian, at the expense of other popular languages such as Arabic or Mandarin. As such, the ‘international’ language is perhaps not international enough, and may even be considered as maintaining a primarily Western point of view, something the creator of Esperanto initially set out to mitigate.",
+        "As mentioned, Esperanto is what is known as an ‘artificial language’. Those involved with the development of its vocabulary and structures were well aware that the language they were creating had few ties with languages of the past, and so one of the basic features of any other language – that of a cultural heritage – can be considered missing for speakers of Esperanto. However, advocates of Esperanto would counter this criticism by claiming that all languages can be considered as artificial, in the sense that the creators of any language were human. What Esperanto lacks in culture, it makes up for in efficiency, and as language learners in the busy modern world are constantly under pressure of time, it is possible that, for some, it is worth developing communicative efficiency at the expense of a certain prestige. In addition, as Esperanto itself is now a over a century old, one might argue that this language, too, has built up a history of its own, one shared by the thousands who speak it and use it as an international means of communication.",
+        "Whether we consider the Esperanto experiment a success or failure, one thing is for certain: an international language should reflect all aspects of global society, while at the same time be easy to learn, free from ambiguity, and neutral in terms of ideology. Critics of Esperanto claim its failure in each of these aspects, while proponents of the language assert that it has succeeded in areas where English might have failed. While there may not be enough global uptake of Esperanto to eventually topple English from its perch, there is no doubt that [[bold]]it[[/bold]] has provoked increased interest in the debate on language in the shadow of globalisation, and this debate is far from over."
+      ],
+      "questions": {
+        "31": {
+          "stem": "What is the main point the writer is making in the first paragraph?",
+          "options": [
+            "English has difficult features, but can still be an effective global language.",
+            "Schools tend to exaggerate the extent of globalisation in the world today.",
+            "Global communication is less straightforward than it should be.",
+            "World culture continues to become increasingly globalised."
+          ]
+        },
+        "32": {
+          "stem": "What does the writer suggest is the main reason why Esperanto appeals to learners?",
+          "options": [
+            "Its spelling accurately reflects its pronunciation.",
+            "Its grammar and vocabulary are relatively simple.",
+            "It is becoming increasingly widely spoken.",
+            "It lacks associations with a specific culture."
+          ]
+        },
+        "33": {
+          "stem": "How does the writer explain the fact that Esperanto has been less successful than initially hoped?",
+          "options": [
+            "Esperanto is too closely associated with European languages.",
+            "Many learners find English more interesting than Esperanto.",
+            "Speakers of Arabic and Chinese find Esperanto difficult.",
+            "Esperanto has not been promoted widely enough."
+          ]
+        },
+        "34": {
+          "stem": "How does the writer suggest that Esperanto is now changing?",
+          "options": [
+            "It can no longer be considered artificial.",
+            "It is developing its own culture.",
+            "Its vocabulary is rapidly expanding.",
+            "Its prestige is beginning to increase."
+          ]
+        },
+        "35": {
+          "stem": "The writer concludes that",
+          "options": [
+            "Esperanto is in some ways superior to English.",
+            "Esperanto meets all the criteria for an international language.",
+            "it is hard to predict what the future fate of Esperanto will be.",
+            "Esperanto has prompted useful discussions about language."
+          ]
+        },
+        "36": {
+          "stem": "What does ‘it’ (in bold) refer to?",
+          "options": [
+            "Esperanto",
+            "uptake",
+            "perch",
+            "English"
+          ]
+        }
+      }
+    },
+    "6": {
+      "instr": "Read the four reviews below of a work of art on show at the Museum of Modern Art PS1 (MoMA PS1) in New York. For each question, choose the correct review. Each review may be chosen more than once.",
+      "title": "Review of a work of art",
+      "intro": "Which reviewer",
+      "label": "Reviewer",
+      "sections": [
+        {
+          "letter": "A",
+          "text": "Olafur Eliasson’s installation at the Museum of Modern Art PS1 in New York, Your Waste of Time, consists of broken chunks of Iceland’s Vatnajökull, Europe’s largest glacier. The museum had to turn one of their main galleries into a walk-in freezer to be able to display them, a costly exercise but one that is justifiable in terms of its powerful impact. According to the museum, the pieces of ice chosen for the project are about 800 years old. That sounds about right to Ted Scambos, lead scientist at the National Snow and Ice Data Center. Scambos speculates that the ice came from the ‘Little Ice Age’, the period between the 16th and 19th centuries during which glaciers grew larger than they ever have since – and advanced quickly. ‘These glaciers bear testimony to our history – being suspended and frozen for thousands of years – and now they are melting away, as if our whole history is fading,’ said Eliasson. Stunning to look at, sad message."
+        },
+        {
+          "letter": "B",
+          "text": "Deep in the basement of MoMA PS1, there’s a freezing cold room. This contains a number of large chunks of bluish-white ice brought together by the controversial artist Olafur Eliasson. The installation is called Your Waste of Time and its lesson would appear to be that global warming is having a devastating impact on our world. But that’s hardly news. Ironically, the piece is itself contributing not inconsiderably to the problem, as an extraordinary amount of electricity is required to stop the installation from melting over the floor of the basement gallery. It’s a curious piece with a carbon footprint that seems hard to justify on artistic grounds. It lacks beauty, and the skills involved in the installation’s creation would seem to be less those of the artist whose name is on the gallery wall than of the technical staff who transported the ice blocks from the Arctic to New York. Are they in fact the people who have been wasting their time?"
+        },
+        {
+          "letter": "C",
+          "text": "More and more artists are beginning to tackle the causes and consequences of global warming, particularly the rapidly retreating polar ice caps. Thus, when the artist Olafur Eliasson produced his latest installation, Your Waste of Time, his Icelandic background (notable, of course, for having numerous glaciers) may have contributed to the sense of irony conveyed by this thought-provoking, infuriating, but at the same time elegantly crafted exposé on the dangers of glacial extinction. He even brought some of that background with him for the installation itself, constructed using Icelandic glacial ice which must be kept below freezing for the duration of the exhibition, at a cost of, arguably, a little of that Icelandic background in years to come in terms of the power needed to maintain such an icy temperature for four weeks. Despite Eliasson’s positive environmental message, the irony of the manner of this installation’s construction is not lost on the observer."
+        },
+        {
+          "letter": "D",
+          "text": "The very notion of a glacier is one of an unmoving edifice against the sands of time, a frozen state standing firm against the fluidity and pace of the modern world. Yet, through our best (or worst) efforts, the reality of the impact of global warming on these last remnants of the ancient world is now regularly beginning to feature in the art of those who live in the shadow of such edifices, a shadow that Eliasson is surely aware is getting smaller by the day. While his portfolio contains a variety of photographs and other works focused on this appealing icy subject, when regarding his new installation, Your Waste of Time, it then begs the question that if preserving the ice used in this installation at temperatures below freezing for four weeks is not of the utmost irony, then how does he reconcile the power needed to preserve his installation at the cost of preserving his own cultural and environmental heritage? Whose time has been wasted here?"
+        }
+      ],
+      "questions": {
+        "37": "shares reviewer A’s view that Your Waste of Time is visually attractive?",
+        "38": "shares reviewer D’s interest in reflecting on the title of the installation?",
+        "39": "has the same opinion as reviewer D about the attraction that glaciers possess for artists?",
+        "40": "has a different opinion from the other reviewers on the environmental contradictions of the installation?"
+      }
+    },
+    "7": {
+      "instr": "Read the magazine article below. Six paragraphs have been removed from the text below. For each question, choose the correct answer. There is one extra paragraph which you do not need to use.",
+      "title": "Beautiful music makes better materials",
+      "intro": "The hidden structures of music are universal patterns of nature – and they can help us create new materials like artificial silk.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Our world consists of only about 100 different chemical elements. It is the arrangement of these elements, or building blocks, into molecules that gives rise to the rich set of materials around us – from the sugar molecules in the food we eat to the oxides in the Earth’s crust."
+        },
+        {
+          "type": "gap",
+          "q": 41
+        },
+        {
+          "type": "p",
+          "text": "The properties of a piece of matter, however, are defined not by these basic building blocks themselves but by the way they are arranged. For instance, spider silk is one of the most remarkable examples of nature’s materials, created from a simple protein but spun into fibres stronger than steel."
+        },
+        {
+          "type": "gap",
+          "q": 42
+        },
+        {
+          "type": "p",
+          "text": "A composer uses a limited set of tones as the starting point for melodies, which in turn are arranged into complex structures to create symphonies. Think of an orchestra, where each instrument plays a relatively simple series of tones. Only when combined do these tones become the complex sound we call classical music."
+        },
+        {
+          "type": "gap",
+          "q": 43
+        },
+        {
+          "type": "p",
+          "text": "Composers have made use of the idea of interconnecting patterns for thousands of years, but only recently have these systems been understood mathematically. This maths shows that the principles of musical composition are shared by many seemingly quite different systems in the natural world."
+        },
+        {
+          "type": "gap",
+          "q": 44
+        },
+        {
+          "type": "p",
+          "text": "The problem lies in our ignorance of the ways in which these are arranged. But in fact it is not the building block itself that is limiting our ability to create better materials, but rather our ignorance of the way in which these building blocks are arranged. To try to understand this better, scientists are copying the structure of silk fibres and turning it into musical compositions. This will help them create artificial materials for medical and engineering applications."
+        },
+        {
+          "type": "gap",
+          "q": 45
+        },
+        {
+          "type": "p",
+          "text": "Listening to the music that was produced in this way improved their understanding of the mechanism by which the patterns of amino acids work together during the silk-spinning process. The patterns of amino acids that formed silk fibres of poor quality, for example, translated into music that was aggressive and harsh, while the ones that formed better fibres sounded softer and more fluid. In future work it is hoped that the design of the silk can be improved by enhancing those musical qualities that reflect better properties."
+        },
+        {
+          "type": "gap",
+          "q": 46
+        },
+        {
+          "type": "p",
+          "text": "Using music as a tool to create better materials and to improve urban living may seem like an unusual proposal, but when we appreciate that the underlying mathematics of the structure of music are shared across many fields of study, it begins to make sense. Nature does not distinguish between what is art and what is material, as all are merely patterns of structure in space and time."
+        }
+      ],
+      "paragraphs": {
+        "A": "In essence, a musician’s piece is just one example of a system where smaller patterns are found inside larger ones – similar to the way characters form words, which form sentences, then chapters and eventually a novel.",
+        "B": "Using this theory, we can discover universal patterns that form the blueprints of our world. We may be able to make everything we know – molecules, living tissues, music, the universe – by applying universal patterns in different physical contexts. For example, a pattern of building blocks might be represented as music, to create a certain melody, or might be represented as DNA to create a certain protein.",
+        "C": "This approach has implications far beyond the design of new materials. In future, it might be possible to translate melodies to design better sequences of DNA, or even to reinvent transportation systems for cities.",
+        "D": "Similarly, in the living world, a limited set of building blocks of DNA and amino acids creates some of the most remarkable materials we know of, the stuff that builds our bones and skin, and complex organs such as the brain.",
+        "E": "In this translation from silk to music, they replaced the protein’s building blocks with corresponding musical building blocks (tones and melody). As the music was played, they could ‘hear’ the different series of organic compounds they had used, and could then work out how certain qualities of the material, such as its mechanical strength, appear in musical terms.",
+        "F": "As we begin to appreciate the importance of such patterns, engineers are applying this knowledge to the design of synthetic materials. Doing so, they can gain inspiration from a surprising source: music.",
+        "G": "Even though nature uses this approach, people have failed to exploit the concept themselves when it comes to developing new materials. We have created thousands of different materials, originating from very different sources, such as plastics, metals or ceramics. But it seems we could benefit considerably from learning more about how nature uses its building blocks."
+      }
+    },
+    "8": {
+      "instr": "Four climbers who succeeded in climbing the world’s highest mountain write about how they felt when they reached the summit. Read the four short articles below by people who have climbed Mount Everest. For each question, choose the correct article. Each article may be chosen more than once.",
+      "title": "How I felt on conquering Everest",
+      "intro": "In which article is the following mentioned?",
+      "label": "Article",
+      "sections": [
+        {
+          "letter": "A",
+          "text": "Roddy Mackenzie\nIt has occasionally been claimed that people climb for the smell of it. Air at very high altitude smells completely different. When I reached the South Summit, I was suffering from a lack of Spanish olives. I was preoccupied with thoughts of a tin of them sitting in my tent at base camp. This was the result of a very intense dream about olives that was interrupted by the alarm summoning me to our summit attempt. At the South Summit, the view of the main summit fascinated me from a mountaineering point of view and all dreaming of olives evaporated. On the summit, I felt a mixture of apprehension and curiosity. It seemed to me that the curvature of the Earth was apparent, and I spent some time trying to think of a means to test if this was a real observation or an illusion. Many people on the Indian subcontinent believe that the ascent of Everest confers on the climber a greater wisdom in manifold subjects. That is something I do not agree with but never dispute."
+        },
+        {
+          "letter": "B",
+          "text": "Anna Czerwinska\nWhen I reached the South Summit, I looked back at the mists rising from the valleys and I could feel their damp touch on my face. They prevented me from looking down on the long painful way up, but it was not only that. The curtain of mist had closed over my past. My oxygen was running out, and common sense demanded that I return, but before long I was climbing on an exposed ridge to the foot of the Hillary Step. A crampon had come undone and I painfully put it on again. Everest was doing everything to discourage me. I registered that dreamily and, as if dreaming, conquered the final metres of the snowy slope. Suddenly the clouds above me lifted in one blue moment and, very low down, I saw a rugged precipitous ridge. The wind was growing stronger and it was snowing lightly. I did not get the beautiful view as a reward and I felt fleetingly disappointed. However, those few minutes on the highest spot on Earth were worth every effort and have given me joy ever since."
+        },
+        {
+          "letter": "C",
+          "text": "Andy Politz\nOn the summit, I set out to get some sponsor photos, which at 8,850 metres without oxygen gives a unique insight into hypoxia. At one point, I looked down at Nepal and the South East Ridge only to be surprised by another climber coming up through the clouds. He was startled to see someone looking down at him. He was also climbing without oxygen and was tiring. The other thought I had, remembering six years of attempting to climb Everest, was ‘He could take my picture’. Through scudding cloud, I saw that the colour and design of his clothing were unmistakably French. I do not speak French. As this Frenchman was taking his last steps to the summit, I made the international hand sign for ‘Stop and I’ll take your picture’. While I was struggling to focus the camera, he looked hard at me and exclaimed ‘Andy!’ To my amazement, it was my close friend Ed Viestours on his second ascent of the mountain."
+        },
+        {
+          "letter": "D",
+          "text": "Frits Vrijlandt\nI approached Everest with respect and was well aware of being just a small human being. An excellent preparation is very important but far from a guarantee that you’ll reach the summit. You have to be mentally ready to go for it, sufficiently experienced and a brave and careful climber. Before our summit bid, our team agreed that returning without injuries was our main objective. Some people can be blindly obsessed by Everest. I reached the top after eight hours of climbing. After I contacted base camp and they had congratulated me, I replied, ‘Thank you, but first I have to get back down safely.’ After my return to Kathmandu, I felt like a super-being because I had stood on the top of the world. I still had this feeling when I came back home but it soon faded away. The world or your life doesn’t change because you climbed a mountain, even if it is the highest. But climbing Everest was a spiritual experience for me. It puts your feet back on the surface of mother Earth."
+        }
+      ],
+      "questions": {
+        "47": "a remarkable coincidence",
+        "48": "a suggestion that other climbers sometimes take risks",
+        "49": "a determination to continue climbing despite a problem",
+        "50": "an awareness of the dangers of the descent",
+        "51": "an obsession the climber briefly experienced",
+        "52": "the temporary nature of the sense of achievement",
+        "53": "the fact that the writer made the climb without some support that could have been used",
+        "54": "the appeal of climbing to one of the senses other than sight",
+        "55": "something that failed to live up to expectations",
+        "56": "a claim that the writer rejects"
+      }
+    }
+  }
+}
