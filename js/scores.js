@@ -145,12 +145,12 @@
   function build(host, items) {
     host.replaceChildren();
     host.className = 'scale-panel';
-    host.appendChild(el('h2','scale-heading','Cambridge English Scale'));
+    host.appendChild(el('h2','scale-heading','Scale'));
     host.appendChild(el('p','scale-caption','Estimated practice scores · not an official exam grade'));
     const chart = el('div','scale-chart');
     labelColumn(chart,'scale-cefr','CEFR',bands);
     const axis = el('div','scale-label-column scale-ruler');
-    axis.appendChild(el('div','scale-axis-title','Cambridge English Scale'));
+    axis.appendChild(el('div','scale-axis-title','Scale'));
     const ruler = el('div','scale-axis-track');
     for (let v=MIN; v<=MAX; v++) {
       const tick = el('span','scale-tick'+(v%10===0?' major':v%5===0?' middle':''));

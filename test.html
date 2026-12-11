@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="css/base.css?v=20261211b">
 <script src="js/ui.js?v=4"></script>
 <script src="js/books.js?v=20261211"></script>
+<link rel="stylesheet" href="css/result-details.css?v=1">
+<script src="js/result-details.js?v=1"></script>
 </head>
 <body class="library-page">
 
@@ -67,6 +69,13 @@
   document.getElementById('bookLink').href = `book.html?book=${encodeURIComponent(book)}`;
   document.getElementById('testTitle').textContent = `Test ${test}`;
   document.getElementById('pageTitle').textContent = `${info.title} — Test ${test}`;
+
+  if (C1ResultDetails.isNationalGeographic(book, info.title)) {
+    const notice = document.createElement('span');
+    notice.className = 'practice-notice';
+    notice.textContent = C1ResultDetails.listeningNotice;
+    document.getElementById('listeningCard').appendChild(notice);
+  }
 
   const PAPERS = [
     ['readingCard', `exam.html?${q}&paper=reading`, 'rue.json'],

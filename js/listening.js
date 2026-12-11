@@ -744,6 +744,7 @@
     document.querySelector('.nav-arrows').classList.add('hidden-during-results');
     document.querySelector('.footer').classList.add('hidden-during-results');
     document.getElementById('finalResults').classList.add('active');
+    C1ResultDetails.show('L');
     renderScoreCards();
     renderAnswerReview();
     document.querySelector('.lis-stage').scrollTop = 0;
@@ -883,6 +884,7 @@
   }
 
   document.getElementById('backToTestBtn').addEventListener('click', () => {
+    C1ResultDetails.hide();
     document.body.classList.remove('results-mode');
     document.getElementById('finalResults').classList.remove('active');
     document.querySelector('.instructions').classList.remove('hidden-during-results');

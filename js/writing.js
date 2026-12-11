@@ -452,6 +452,7 @@
     document.getElementById('limitsText').textContent = LIMITS.min + '–' + LIMITS.max + ' words';
     C1Scores.reset(document.getElementById('scoreScales'));
     document.getElementById('finalResults').classList.add('active');
+    C1ResultDetails.show('W');
     renderReview();
   }
 
@@ -601,7 +602,7 @@
     });
     if (!parts.length) return;
     const a0 = assessment();
-    const sum = a0.left ? '' : NL + NL + NL + 'Total: ' + a0.total + ' / ' + a0.max + ' — Cambridge English Scale ' + (scaleScore(a0.total) === null ? 'below 160' : '≈ ' + scaleScore(a0.total));
+    const sum = a0.left ? '' : NL + NL + NL + 'Total: ' + a0.total + ' / ' + a0.max + ' — Scale ' + (scaleScore(a0.total) === null ? 'below 160' : '≈ ' + scaleScore(a0.total));
     const blob = new Blob(['C1 Advanced Writing — ' + book + ', Test ' + test + NL + NL + parts.join(NL + NL + NL) + sum + NL], { type: 'text/plain;charset=utf-8' });
     const a = el('a');
     a.href = URL.createObjectURL(blob);
@@ -613,6 +614,7 @@
   });
 
   document.getElementById('backToTestBtn').addEventListener('click', () => {
+    C1ResultDetails.hide();
     document.body.classList.remove('results-mode');
     document.getElementById('finalResults').classList.remove('active');
     HIDE_DURING_RESULTS.forEach(s => document.querySelector(s).classList.remove('hidden-during-results'));

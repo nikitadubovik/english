@@ -1120,6 +1120,7 @@
     C1Scores.reset(document.getElementById('scoreScales'));
     document.getElementById('p4Review').classList.remove('active');
     document.getElementById('finalResults').classList.add('active');
+    C1ResultDetails.show('R');
 
     const readingParts = [1, 5, 6, 7, 8];
     const useParts = [2, 3, 4];
@@ -1246,6 +1247,7 @@
   }
 
   document.getElementById('backToTestBtn').addEventListener('click', () => {
+    C1ResultDetails.hide();
     document.body.classList.remove('results-mode');
     document.getElementById('finalResults').classList.remove('active');
     document.querySelector('.instructions').classList.remove('hidden-during-results');

@@ -1,0 +1,6 @@
+.results-screen .lead:has(+ .result-details) { margin-bottom: .5rem; }
+.result-details { color: var(--muted); line-height: 1.5; margin: 0 0 1.5rem; overflow-wrap: anywhere; }
+.practice-notice { color: var(--text-2); border-left: 3px solid var(--teal); padding-left: .65rem; line-height: 1.45; }
+.result-details .practice-notice { margin: .75rem 0 0; }
+.menu-card .practice-notice { font-size: .8125rem; margin-top: .5rem; }
+@media print { .result-details { break-inside: avoid; } }
