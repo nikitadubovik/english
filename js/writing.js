@@ -450,8 +450,9 @@
     stage.classList.add('results');
     stage.scrollTop = 0;
     document.getElementById('limitsText').textContent = LIMITS.min + '–' + LIMITS.max + ' words';
-    renderReview();
+    C1Scores.reset(document.getElementById('scoreScales'));
     document.getElementById('finalResults').classList.add('active');
+    renderReview();
   }
 
   function onTimeUp() {
@@ -537,7 +538,7 @@
       });
       const foot = el('div', 'wri-crit total');
       const fl = el('span', 'name');
-      fl.textContent = 'This answer';
+      fl.textContent = 'Total';
       subtotal.dataset.q = q.n;
       foot.append(fl, subtotal);
       table.appendChild(foot);
@@ -567,23 +568,10 @@
   function paintTotals() {
     const a = assessment();
     document.querySelectorAll('.wri-subtotal').forEach(s => { s.textContent = a.per[s.dataset.q] + ' / 20'; });
-    document.getElementById('totalMarks').textContent = a.total + ' / ' + a.max;
-    const scale = document.getElementById('scaleScore');
-    const note = document.getElementById('scaleNote');
     C1Scores.render(document.getElementById('scoreScales'), [
-      {kind:'writing', title:'Writing (self-assessed)', raw:a.total, max:a.max, pending:!!a.left}
+      {kind:'writing', title:'Writing (self-assessed)', raw:a.total, max:a.max, pending:!!a.left,
+       pendingText:a.left === 1 ? 'One criterion is still to be marked.' : a.left + ' criteria are still to be marked.'}
     ]);
-    if (a.left) {
-      scale.textContent = '—';
-      note.textContent = a.left === 1 ? 'One criterion is still to be marked.' : a.left + ' criteria are still to be marked.';
-    } else {
-      const s = scaleScore(a.total);
-      scale.textContent = s === null ? 'below 160' : '≈ ' + s;
-      note.textContent = s === null ? 'Below the supplied conversion table (16 marks).'
-        : s >= 200 ? 'Estimated component score in the C2 range.'
-        : s >= 180 ? 'Estimated component score in the C1 range.'
-        : s >= 160 ? 'Level B2.' : 'Below Level B2.';
-    }
   }
 
   function copyText(text, button) {
@@ -613,7 +601,7 @@
     });
     if (!parts.length) return;
     const a0 = assessment();
-    const sum = a0.left ? '' : NL + NL + NL + 'Total: ' + a0.total + ' / ' + a0.max + ' — Cambridge English Scale ' + document.getElementById('scaleScore').textContent;
+    const sum = a0.left ? '' : NL + NL + NL + 'Total: ' + a0.total + ' / ' + a0.max + ' — Cambridge English Scale ' + (scaleScore(a0.total) === null ? 'below 160' : '≈ ' + scaleScore(a0.total));
     const blob = new Blob(['C1 Advanced Writing — ' + book + ', Test ' + test + NL + NL + parts.join(NL + NL + NL) + sum + NL], { type: 'text/plain;charset=utf-8' });
     const a = el('a');
     a.href = URL.createObjectURL(blob);

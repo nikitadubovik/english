@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C1 Advanced — Select Paper</title>
-<link rel="stylesheet" href="css/base.css?v=20261211">
+<link rel="stylesheet" href="css/base.css?v=20261211b">
 <script src="js/ui.js?v=4"></script>
 <script src="js/books.js?v=20261211"></script>
 </head>
@@ -32,7 +32,7 @@
   <h1 id="pageTitle">Test</h1>
   <p class="subtitle">Choose which paper to take.</p>
 
-  <div class="menu-grid row" id="paperGrid" style="--cols: 4">
+  <div class="menu-grid row" id="paperGrid" aria-busy="true" style="--cols: 4">
     <a class="menu-card" id="readingCard">
       <span class="card-label">Paper 1</span>
       <span class="card-title">Reading and Use of English</span>
@@ -73,10 +73,10 @@
     ['writingCard', `writing.html?${q}`, 'wri.json'],
     ['listeningCard', `listening.html?${q}`, 'lis.json'],
   ];
-  PAPERS.forEach(([id, href, file]) => {
+  Promise.all(PAPERS.map(([id, href, file]) => {
     const card = document.getElementById(id);
-    C1_CARD_READY(card, href, C1_HAS_PAPER(book, test, file), card.querySelector('.card-meta').dataset.ready);
-  });
+    return C1_CARD_READY(card, href, C1_HAS_PAPER(book, test, file), card.querySelector('.card-meta').dataset.ready);
+  })).finally(() => document.getElementById('paperGrid').removeAttribute('aria-busy'));
 </script>
 
 </body>

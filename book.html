@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C1 Advanced — Select Test</title>
-<link rel="stylesheet" href="css/base.css?v=20261211">
+<link rel="stylesheet" href="css/base.css?v=20261211b">
 <script src="js/ui.js?v=4"></script>
 <script src="js/books.js?v=20261211"></script>
 </head>
@@ -30,7 +30,7 @@
   <h1 id="pageTitle">Select a test</h1>
   <p class="subtitle">Choose a test.</p>
 
-  <div class="menu-grid row" id="testGrid"></div>
+  <div class="menu-grid row" id="testGrid" aria-busy="true"></div>
 </div>
 
 <script>
@@ -45,7 +45,7 @@
   const grid = document.getElementById('testGrid');
   grid.style.setProperty('--cols', Math.max(1, info.tests.length));
   if (!info.tests.length) grid.textContent = 'Coming soon';
-  info.tests.forEach(n => {
+  Promise.all(info.tests.map(n => {
     const card = document.createElement('a');
     card.className = 'menu-card';
     card.href = `test.html?book=${encodeURIComponent(info.id)}&test=${n}`;
@@ -54,8 +54,8 @@
     title.textContent = 'Test ' + n;
     card.appendChild(title);
     grid.appendChild(card);
-    C1_CARD_READY(card, card.href, C1_HAS_TEST(info.id, n));
-  });
+    return C1_CARD_READY(card, card.href, C1_HAS_TEST(info.id, n));
+  })).finally(() => grid.removeAttribute('aria-busy'));
 </script>
 
 </body>

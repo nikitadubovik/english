@@ -614,32 +614,34 @@ body.notes-open .nav-arrows { right: 332px; }
 
 .hidden-during-results { display: none !important; }
 
-/* Results-only chart. A pentagonal score marker travels up a vertical scale. */
-.scale-panel { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1.5rem; margin:0 0 1.25rem; }
+/* Results chart: separate monochrome CEFR, ruler, grade and skill columns. */
+.scale-panel { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1.5rem; margin:0 0 1.25rem; overflow-x:auto; }
 .results-screen .scale-heading { margin:0 0 .25rem; }
-.scale-caption { color:var(--muted); font-size:.8125rem; margin:0 0 1.25rem; }
-.scale-chart { display:flex; gap:1rem; align-items:start; max-width:32rem; margin:auto; padding:0 .25rem; }
-.scale-axis { flex:0 0 5.4rem; min-width:0; }
-.scale-column { flex:1 1 0; min-width:0; text-align:center; }
-.scale-column-title,.scale-axis-title { height:2.5rem; display:flex; justify-content:center; align-items:center; font-weight:bold; font-size:.875rem; line-height:1.1; }
-.scale-axis-title { padding-right:2.2rem; }
-.scale-axis-track,.scale-track { height:17rem; position:relative; margin:1rem 0 1.25rem; }
-.scale-axis-track { margin-right:2.25rem; }
-.scale-band { position:absolute; width:100%; display:grid; place-items:center; box-sizing:border-box; font-weight:bold; color:#74321e; border-bottom:1px solid #fff; background:#f9e1d7; }
-.scale-band-c1 { background:#f2b49d; }
-.scale-band-c2 { background:#c64a24; color:#fff; }
-.scale-tick { position:absolute; left:calc(100% + .35rem); transform:translateY(50%); font-size:.75rem; color:var(--muted); }
-.scale-track { background:var(--soft); border-radius:4px; isolation:isolate; }
+.scale-caption { color:var(--muted); font-size:.875rem; margin:0 0 1.25rem; }
+.scale-chart { display:flex; gap:.85rem; align-items:start; max-width:42rem; min-width:26rem; margin:auto; padding:0 .25rem; }
+.scale-label-column { flex:0 0 5rem; min-width:0; }
+.scale-cefr { flex-basis:3.75rem; }
+.scale-ruler { flex-basis:5.5rem; }
+.scale-grades { flex-basis:6.25rem; }
+.scale-column { flex:1 1 0; min-width:5.5rem; text-align:center; }
+.scale-column-title,.scale-axis-title { height:3.1rem; display:flex; justify-content:center; align-items:center; text-align:center; font-weight:bold; font-size:1.0625rem; line-height:1.15; }
+.scale-axis-track,.scale-track { height:20rem; position:relative; margin:1rem 0 1.25rem; }
+.scale-band { position:absolute; width:100%; display:grid; place-items:center; box-sizing:border-box; font-weight:bold; color:var(--text); background:transparent; border-block-end:1px dashed var(--line); text-align:center; }
+.scale-cefr .scale-band { font-size:1.25rem; }
+.scale-grades .scale-band { background:var(--soft); font-size:.95rem; }
+.scale-ruler .scale-axis-track { background:var(--soft); }
+.scale-tick { position:absolute; right:.3rem; width:.65rem; height:0; border-top:1px solid var(--muted); transform:translateY(50%); }
+.scale-tick.middle { width:1.05rem; }
+.scale-tick.major { width:2.55rem; border-top:2px solid var(--muted); }
+.scale-tick-value { position:absolute; right:calc(100% + .3rem); top:0; transform:translateY(-50%); font-size:.875rem; font-weight:bold; color:var(--text); }
+.scale-track { background:var(--soft); isolation:isolate; }
 .scale-line { position:absolute; left:0; right:0; border-top:1px dashed var(--line); z-index:1; }
-.scale-fill { position:absolute; bottom:0; left:0; right:0; height:var(--target,0%); background:var(--teal); opacity:.15; border-radius:0 0 4px 4px; }
-.scale-marker { position:absolute; bottom:var(--target,0%); transform:translateY(50%); left:0; right:0; height:2rem; z-index:2; clip-path:polygon(0 50%, 12% 0, 100% 0, 100% 100%, 12% 100%); background:var(--teal); color:var(--on-accent); font-weight:bold; font-size:1.15rem; display:grid; place-items:center; padding-left:.5rem; }
+.scale-fill { position:absolute; bottom:0; left:0; right:0; height:var(--target,0%); background:var(--teal); opacity:.12; }
+.scale-marker { position:absolute; bottom:var(--target,0%); transform:translateY(50%); left:0; right:0; height:1.85rem; z-index:2; clip-path:polygon(0 50%, 12% 0, 100% 0, 100% 100%, 12% 100%); background:var(--teal); color:var(--on-accent); font-weight:bold; font-size:1.15rem; display:grid; place-items:center; padding-left:.5rem; font-variant-numeric:tabular-nums; }
 .scale-marker.scale-pending { background:var(--muted); color:var(--surface); }
-.scale-animated .scale-marker { transition:bottom 1.15s cubic-bezier(.15,.75,.2,1); }
-.scale-animated .scale-fill { transition:height 1.15s cubic-bezier(.15,.75,.2,1); }
 .scale-raw { font-weight:bold; }
-.scale-level { color:var(--muted); font-size:.8125rem; margin-top:.3rem; }
-@media (prefers-reduced-motion: reduce) { .scale-animated .scale-marker,.scale-animated .scale-fill { transition:none; } }
-@media (max-width:36em) { .scale-panel { padding:1rem .75rem; } .scale-chart { gap:.5rem; } .scale-axis { flex-basis:4.7rem; } .scale-column-title { font-size:.75rem; } }
+.scale-level { color:var(--muted); font-size:.875rem; margin-top:.3rem; }
+@media (max-width:36em) { .scale-panel { padding:1rem .75rem; } .scale-chart { gap:.45rem; } .scale-cefr { flex-basis:3rem; } .scale-grades { flex-basis:5rem; } .scale-column-title,.scale-axis-title { font-size:.95rem; } }
 body.results-mode .wri-crit label:has(input:checked) { background:var(--teal); border-color:var(--teal); color:var(--on-accent); }
 /* Print results as normal flowing document, not a screenshot of a scrollport. */
 @page { margin: 14mm; }

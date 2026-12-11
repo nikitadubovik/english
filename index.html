@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C1 Advanced — Practice Library</title>
-<link rel="stylesheet" href="css/base.css?v=20261211">
+<link rel="stylesheet" href="css/base.css?v=20261211b">
 <script src="js/ui.js?v=4"></script>
 <script src="js/books.js?v=20261211"></script>
 </head>
@@ -24,13 +24,13 @@
   <h1>Practice Library</h1>
   <p class="subtitle">Choose a book.</p>
 
-  <div class="menu-grid books" id="bookGrid"></div>
+  <div class="menu-grid books" id="bookGrid" aria-busy="true"></div>
 </div>
 
 <script>
   // One card per book: just its name
   const grid = document.getElementById('bookGrid');
-  window.C1_BOOKS.forEach(b => {
+  Promise.all(window.C1_BOOKS.map(b => {
     const card = document.createElement('a');
     card.className = 'menu-card';
     card.href = 'book.html?book=' + encodeURIComponent(b.id);
@@ -39,8 +39,8 @@
     title.textContent = b.title;
     card.appendChild(title);
     grid.appendChild(card);
-    C1_CARD_READY(card, card.href, C1_HAS_BOOK(b));
-  });
+    return C1_CARD_READY(card, card.href, C1_HAS_BOOK(b));
+  })).finally(() => grid.removeAttribute('aria-busy'));
 </script>
 
 </body>

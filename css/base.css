@@ -206,7 +206,7 @@ a { color: inherit; text-decoration: none; }
 }
 .brand { display: flex; align-items: center; gap: 0.625em; color: var(--text); min-width: 0; white-space: nowrap; }
 .brand > div { min-width: 0; overflow: hidden; }
-.brand svg { width: 2.25em; height: 2.25em; color: var(--teal); flex-shrink: 0; }
+.brand svg { width: 2.25em; height: 2.25em; color: var(--brand-orange, #c64a24); flex-shrink: 0; }
 .brand-name { display: block; font-weight: bold; font-size: 1.25em; line-height: 1.15; }
 .brand-sub { display: block; font-size: 0.75em; line-height: 1.3; color: var(--muted); }
 /* in a narrow window the candidate label gives way first */
@@ -462,3 +462,12 @@ body.library-page, body.results-mode {
 .menu-card:not(.disabled):hover { border-color: var(--teal); }
 .library-page .menu-card:not(.disabled) { border-top: 3px solid var(--teal); }
 .menu-card .card-meta[hidden] { display: none; }
+
+/* Keep the brand orange in every paper, independent of the exam accent. */
+:root[data-theme="wob"], :root[data-theme="yob"] { --brand-orange: #ff916b; }
+/* Results and self-assessment: add one typographic point to the base size. */
+html:has(body.results-mode) { font-size: calc(16px + 1pt); }
+html[data-size="l"]:has(body.results-mode) { font-size: calc(21px + 1pt); }
+html[data-size="xl"]:has(body.results-mode) { font-size: calc(26px + 1pt); }
+/* Reveal the complete grid once its availability checks have settled. */
+.menu-grid[aria-busy="true"] { visibility: hidden; }

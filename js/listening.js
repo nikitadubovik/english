@@ -736,6 +736,7 @@
   }
 
   function showFinalResults() {
+    C1Scores.reset(document.getElementById('scoreScales'));
     document.body.classList.add('results-mode');
     testScroll = document.querySelector('.lis-stage').scrollTop;
     document.querySelector('.instructions').classList.add('hidden-during-results');

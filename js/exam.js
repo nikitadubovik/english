@@ -1117,6 +1117,7 @@
   document.getElementById('p4SubmitBtn').addEventListener('click', showFinalResults);
 
   function showFinalResults() {
+    C1Scores.reset(document.getElementById('scoreScales'));
     document.getElementById('p4Review').classList.remove('active');
     document.getElementById('finalResults').classList.add('active');
 
