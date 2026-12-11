@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C1 Advanced — Practice Library</title>
-<link rel="stylesheet" href="css/base.css?v=5">
+<link rel="stylesheet" href="css/base.css?v=20261211">
 <script src="js/ui.js?v=4"></script>
-<script src="js/books.js?v=1"></script>
+<script src="js/books.js?v=20261211"></script>
 </head>
-<body>
+<body class="library-page">
 
 <div class="header">
   <a class="brand" href="index.html">
@@ -39,6 +39,7 @@
     title.textContent = b.title;
     card.appendChild(title);
     grid.appendChild(card);
+    C1_CARD_READY(card, card.href, C1_HAS_BOOK(b));
   });
 </script>
 

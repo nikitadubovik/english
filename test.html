@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C1 Advanced — Select Paper</title>
-<link rel="stylesheet" href="css/base.css?v=5">
+<link rel="stylesheet" href="css/base.css?v=20261211">
 <script src="js/ui.js?v=4"></script>
-<script src="js/books.js?v=1"></script>
+<script src="js/books.js?v=20261211"></script>
 </head>
-<body>
+<body class="library-page">
 
 <div class="header">
   <a class="brand" href="index.html">
@@ -68,30 +68,15 @@
   document.getElementById('testTitle').textContent = `Test ${test}`;
   document.getElementById('pageTitle').textContent = `${info.title} — Test ${test}`;
 
-  // A paper opens if its file is there; otherwise its card says "Coming soon".
-  // If the check itself fails (the page was opened from disk, say), the cards stay open.
   const PAPERS = [
     ['readingCard', `exam.html?${q}&paper=reading`, 'rue.json'],
     ['writingCard', `writing.html?${q}`, 'wri.json'],
     ['listeningCard', `listening.html?${q}`, 'lis.json'],
   ];
-  const grid = document.getElementById('paperGrid');
-  grid.style.visibility = 'hidden';
-  const checks = PAPERS.map(([id, href, file]) => {
+  PAPERS.forEach(([id, href, file]) => {
     const card = document.getElementById(id);
-    card.href = href;
-    return fetch(`content/${encodeURIComponent(book)}/test${encodeURIComponent(test)}/${file}`, { method: 'HEAD' })
-      .then(res => {
-        if (res.status !== 404) return;
-        card.classList.add('disabled');
-        card.removeAttribute('href');
-        card.querySelector('.card-meta').textContent = 'Coming soon';
-      })
-      .catch(() => {});
+    C1_CARD_READY(card, href, C1_HAS_PAPER(book, test, file), card.querySelector('.card-meta').dataset.ready);
   });
-  const reveal = () => { grid.style.visibility = ''; };
-  Promise.all(checks).then(reveal);
-  setTimeout(reveal, 1500);
 </script>
 
 </body>

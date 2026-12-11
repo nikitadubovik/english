@@ -4,18 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C1 Advanced — Writing</title>
-<link rel="stylesheet" href="css/base.css?v=5">
-<link rel="stylesheet" href="css/exam.css?v=5">
+<link rel="stylesheet" href="css/base.css?v=20261211">
+<link rel="stylesheet" href="css/exam.css?v=20261211">
 <link rel="stylesheet" href="css/writing.css?v=6">
 <script src="js/ui.js?v=4"></script>
+<script src="js/scores.js?v=1"></script>
 </head>
 <body class="rue wri">
 
 <div class="header">
-  <div class="brand">
+  <a class="brand" href="index.html" title="Return to practice library">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 6c5-1.6 9-.9 12 1.6v19c-3-2.3-7-3-12-1.6V6Zm26 0c-5-1.6-9-.9-12 1.6v19c3-2.3 7-3 12-1.6V6Z"/></svg>
     <div><span class="brand-name">C1 Advanced</span><span class="brand-sub">Writing</span></div>
-  </div>
+  </a>
   <div class="candidate-id">Candidate ID</div>
   <div class="timer" id="timer" role="timer" aria-label="Time remaining">1:30:00</div>
   <div class="header-icons">
@@ -41,12 +42,14 @@
   <div class="error-box" id="timeUpNote" style="display:none">Time is up. Your answers were handed in as they were.</div>
   <p class="wri-note">Writing is not marked automatically. Read each answer again and give it a mark from <b>0</b> to <b>5</b> for each of the four criteria. Each answer should be <b id="limitsText">220–260 words</b> long.</p>
   <div id="writingReview"></div>
+  <div id="scoreScales"></div>
   <div class="wri-summary" aria-live="polite">
     <div class="wri-sum-row"><span>Total</span><b id="totalMarks">0 / 40</b></div>
     <div class="wri-sum-row"><span>Cambridge English Scale, approximately</span><b id="scaleScore">—</b></div>
     <p class="wri-sum-note" id="scaleNote"></p>
   </div>
   <div class="results-actions">
+    <button class="btn-secondary" type="button" onclick="window.print()">Print results</button>
     <button class="btn-secondary" id="backToTestBtn">Back to the test</button>
     <button class="btn-secondary" id="downloadBtn">Save answers as a text file</button>
   </div>
@@ -61,6 +64,6 @@
 
 <div class="footer" id="footer"></div>
 
-<script src="js/writing.js?v=6"></script>
+<script src="js/writing.js?v=20261211"></script>
 </body>
 </html>

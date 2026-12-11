@@ -503,7 +503,7 @@
     data.sections.forEach(sec => {
       const letter = document.createElement('div');
       letter.className = 'p6-letter';
-      letter.textContent = sec.letter;
+      letter.textContent = sec.letter + (sec.name ? "  " + sec.name : "");
       left.appendChild(letter);
       const p = document.createElement('p');
       p.textContent = sec.text;
@@ -1055,6 +1055,7 @@
   // Part 4 review + final results
   // --------------------------------------------------------
   function showP4Review() {
+    document.body.classList.add('results-mode');
     document.querySelector('.instructions').classList.add('hidden-during-results');
     document.querySelector('.content-wrap').classList.add('hidden-during-results');
     document.querySelector('.nav-arrows').classList.add('hidden-during-results');
@@ -1148,7 +1149,12 @@
     cards.appendChild(makeCard('Reading', readingScore, readingMax, readingParts));
     cards.appendChild(makeCard('Use of English', useScore, useMax, useParts));
 
+    C1Scores.render(document.getElementById('scoreScales'), [
+      {kind:'reading', title:'Reading', raw:readingScore, max:readingMax},
+      {kind:'use', title:'Use of English', raw:useScore, max:useMax}
+    ]);
     renderAnswerReview();
+    if (stage) stage.scrollTop = 0;
   }
 
   function letterFromIdx(idx) {
@@ -1239,6 +1245,7 @@
   }
 
   document.getElementById('backToTestBtn').addEventListener('click', () => {
+    document.body.classList.remove('results-mode');
     document.getElementById('finalResults').classList.remove('active');
     document.querySelector('.instructions').classList.remove('hidden-during-results');
     document.querySelector('.content-wrap').classList.remove('hidden-during-results');

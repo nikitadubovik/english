@@ -444,6 +444,7 @@
   }
 
   function submitAnswers() {
+    document.body.classList.add('results-mode');
     if (window.ExamUI) window.ExamUI.stopTimer();
     HIDE_DURING_RESULTS.forEach(s => document.querySelector(s).classList.add('hidden-during-results'));
     stage.classList.add('results');
@@ -470,15 +471,7 @@
     ['organisation', 'Organisation'],
     ['language', 'Language'],
   ];
-  // Writing marks 16–40 -> scale scores 160–210
-  const SCALE_FROM = 16;
-  const SCALE = [160, 162, 165, 168, 170, 172, 175, 178, 180, 182, 184, 186, 189, 191, 193, 195, 196, 198, 200, 202, 203, 205, 207, 208, 210];
-  // Below 160 the line runs down to 142 at 10 marks, the lowest score reported for this exam
-  function scaleScore(total) {
-    if (total >= SCALE_FROM) return SCALE[Math.min(total, 40) - SCALE_FROM];
-    if (total >= 10) return 142 + (total - 10) * 3;
-    return null;
-  }
+  function scaleScore(total) { return C1Scores.score('writing', total); }
 
   function renderReview() {
     const box = document.getElementById('writingReview');
@@ -577,15 +570,18 @@
     document.getElementById('totalMarks').textContent = a.total + ' / ' + a.max;
     const scale = document.getElementById('scaleScore');
     const note = document.getElementById('scaleNote');
+    C1Scores.render(document.getElementById('scoreScales'), [
+      {kind:'writing', title:'Writing (self-assessed)', raw:a.total, max:a.max, pending:!!a.left}
+    ]);
     if (a.left) {
       scale.textContent = '—';
       note.textContent = a.left === 1 ? 'One criterion is still to be marked.' : a.left + ' criteria are still to be marked.';
     } else {
       const s = scaleScore(a.total);
-      scale.textContent = s === null ? 'below 142' : '≈ ' + s;
-      note.textContent = s === null ? 'Fewer than 10 marks: no score is reported for this exam below 142.'
-        : s >= 200 ? 'Level C2 (Grade A at C1 Advanced).'
-        : s >= 180 ? 'Level C1 (a pass at C1 Advanced).'
+      scale.textContent = s === null ? 'below 160' : '≈ ' + s;
+      note.textContent = s === null ? 'Below the supplied conversion table (16 marks).'
+        : s >= 200 ? 'Estimated component score in the C2 range.'
+        : s >= 180 ? 'Estimated component score in the C1 range.'
         : s >= 160 ? 'Level B2.' : 'Below Level B2.';
     }
   }
@@ -629,6 +625,7 @@
   });
 
   document.getElementById('backToTestBtn').addEventListener('click', () => {
+    document.body.classList.remove('results-mode');
     document.getElementById('finalResults').classList.remove('active');
     HIDE_DURING_RESULTS.forEach(s => document.querySelector(s).classList.remove('hidden-during-results'));
     stage.classList.remove('results');

@@ -4,17 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C1 Advanced — Reading and Use of English</title>
-<link rel="stylesheet" href="css/base.css?v=5">
-<link rel="stylesheet" href="css/exam.css?v=5">
+<link rel="stylesheet" href="css/base.css?v=20261211">
+<link rel="stylesheet" href="css/exam.css?v=20261211">
 <script src="js/ui.js?v=4"></script>
+<script src="js/scores.js?v=1"></script>
 </head>
 <body class="rue">
 
 <div class="header">
-  <div class="brand">
+  <a class="brand" href="index.html" title="Return to practice library">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 6c5-1.6 9-.9 12 1.6v19c-3-2.3-7-3-12-1.6V6Zm26 0c-5-1.6-9-.9-12 1.6v19c3-2.3 7-3 12-1.6V6Z"/></svg>
     <div><span class="brand-name">C1 Advanced</span><span class="brand-sub">Reading and Use of English</span></div>
-  </div>
+  </a>
   <div class="candidate-id">Candidate ID</div>
   <div class="timer" id="timer" role="timer" aria-label="Time remaining">1:30:00</div>
   <div class="header-icons">
@@ -86,10 +87,12 @@
 <div class="results-screen" id="finalResults">
   <h1>Your results</h1>
   <p class="lead">Reading and Use of English — C1 Advanced</p>
+  <div id="scoreScales"></div>
   <div id="finalScoreCards"></div>
   <h2>Your answers</h2>
   <div class="answer-review" id="answerReview"></div>
   <div class="results-actions">
+    <button class="btn-secondary" type="button" onclick="window.print()">Print results</button>
     <button class="btn-secondary" id="backToTestBtn">Back to the test</button>
   </div>
 </div>
@@ -103,6 +106,6 @@
 
 <div class="footer" id="footer"></div>
 
-<script src="js/exam.js?v=4"></script>
+<script src="js/exam.js?v=20261211"></script>
 </body>
 </html>

@@ -736,6 +736,7 @@
   }
 
   function showFinalResults() {
+    document.body.classList.add('results-mode');
     testScroll = document.querySelector('.lis-stage').scrollTop;
     document.querySelector('.instructions').classList.add('hidden-during-results');
     document.querySelector('.content-wrap').classList.add('hidden-during-results');
@@ -779,6 +780,9 @@
       bd.appendChild(row);
     });
     cards.appendChild(c);
+    C1Scores.render(document.getElementById('scoreScales'), [
+      {kind:'listening', title:'Listening', raw:total, max, pending:!!missing, pendingText:'Incomplete key'}
+    ]);
   }
 
   function optionTextFor(part, q, idx) {
@@ -878,6 +882,7 @@
   }
 
   document.getElementById('backToTestBtn').addEventListener('click', () => {
+    document.body.classList.remove('results-mode');
     document.getElementById('finalResults').classList.remove('active');
     document.querySelector('.instructions').classList.remove('hidden-during-results');
     document.querySelector('.content-wrap').classList.remove('hidden-during-results');

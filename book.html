@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>C1 Advanced — Select Test</title>
-<link rel="stylesheet" href="css/base.css?v=5">
+<link rel="stylesheet" href="css/base.css?v=20261211">
 <script src="js/ui.js?v=4"></script>
-<script src="js/books.js?v=1"></script>
+<script src="js/books.js?v=20261211"></script>
 </head>
-<body>
+<body class="library-page">
 
 <div class="header">
   <a class="brand" href="index.html">
@@ -44,6 +44,7 @@
   // The tests stand in one row (one column on a narrow screen)
   const grid = document.getElementById('testGrid');
   grid.style.setProperty('--cols', Math.max(1, info.tests.length));
+  if (!info.tests.length) grid.textContent = 'Coming soon';
   info.tests.forEach(n => {
     const card = document.createElement('a');
     card.className = 'menu-card';
@@ -53,6 +54,7 @@
     title.textContent = 'Test ' + n;
     card.appendChild(title);
     grid.appendChild(card);
+    C1_CARD_READY(card, card.href, C1_HAS_TEST(info.id, n));
   });
 </script>
 
